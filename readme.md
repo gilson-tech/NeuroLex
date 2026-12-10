@@ -110,7 +110,7 @@ Latence moyenne : 6,8 s par question en exécution locale.
 
 Tests automatisés (pytest -v) : 9/9 tests passés (nettoyage regex, découpage avec chevauchement, intégrité des 7 051 vecteurs float32 sans NaN, formatage des citations et endpoints FastAPI).
 
-## Limites identifiées et pistes d'amélioration
+## 6. Limites identifiées et pistes d'amélioration
 
 Déséquilibre du corpus : hal_enr_en_proces_2025.pdf représente ~24 % des passages (> 1 700 chunks) face aux fiches web courtes (< 10 chunks) ;
 
