@@ -44,8 +44,6 @@ app.py (Streamlit + Plotly + scikit-learn)
 
 ## 4. Installation et lancement
 
-1. Prérequis
-
 ### 1. Prérequis
 * **Python 3.11+**
 * **[Ollama](https://ollama.com/)** installé avec le modèle local `mistral` :
