@@ -61,6 +61,7 @@ python -m venv .venv
 pip install -r requirements.txt
 
 # 1. Extraction, découpage et vectorisation
+Téléchargez les 20 documents sources depuis le [dossier Google Drive](https://drive.google.com/drive/folders/1BSLlqEJ8WBZmSyeULJfUzC72h7VpAp_U?usp=sharing) dans `data/raw/`, puis exécutez :
 
 python organiser_corpus.py
 
@@ -99,7 +100,6 @@ Tests automatisés (pytest -v) : 9/9 tests passés (nettoyage regex, découpage 
 
 ## Limites identifiées et pistes d'amélioration
 
-Déséquilibre du corpus : hal_enr_en_proces_2025.pdf représente ~24 % des passages (> 1 700 chunks) face aux fiches web courtes (< 10 chunks) ; un re-ranking ou un filtrage par métadonnée source/format équilibrerait la recherche.
+Déséquilibre du corpus : hal_enr_en_proces_2025.pdf représente ~24 % des passages (> 1 700 chunks) face aux fiches web courtes (< 10 chunks) ;
 
-Questions de synthèse globale et tableaux PDF : le découpage à 500 caractères peut scinder un tableau chiffré (ex. Cour des comptes p. 19) ou disperser les grands axes d'une loi (Q7) ; l'extraction native de tableaux en Markdown (pdfplumber.extract_tables()) et une recherche hybride (BM25 + dense) amélioreraient encore le rappel.
-
+Prompt système très strict sur les formulations floues ou partielles : si l'utilisateur fait une faute de frappe ou pose une question trop générale (sans formulation exacte présente dans les extraits, par exemple sur un prix moyen non consolidé), le moteur retrouve bien des passages pertinents mais préfère appliquer le refus *« Je ne sais pas »* plutôt que de synthétiser une réponse partielle nuancée
