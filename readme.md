@@ -35,12 +35,12 @@ app.py (Streamlit + Plotly + scikit-learn)
 ## 3. Choix techniques et comparatifs
 |Brique|	Choix retenu|	Alternatives écartées|	Justification|
 | ------------- | ------------- | ------------- | ------------- |
-|Parsing|	pdfplumber, trafilatura, python-docx, re	PyPDF, BeautifulSoup	Extraction fidèle page par page (suppression en-têtes répétés ≥ 50 %), isolation automatique du corps HTML et normalisation déterministe.
-|Découpage|	Taille fixe 500 car. (overlap=100) sur fin de phrase	200, 1000, par paragraphes	Moyenne de 407 car. ; le découpage par paragraphes produisait des blocs jusqu'à 178 548 car. sur certains fichiers sans doubles sauts de ligne.
-|Embeddings|	paraphrase-multilingual-MiniLM-L12-v2 (384D)	all-MiniLM-L6-v2, bge-m3	Modèle multilingue léger (10,33 Mo en float32), rapide sur CPU et adapté au français.
-|Base vectorielle|	ChromaDB (persistant)	FAISS, Qdrant, pgvector	Embarquée sans serveur externe, stocke conjointement vecteurs, textes et métadonnées (source, format, page).
-|LLM local|	mistral via Ollama (temperature=0)	APIs cloud	Exécution 100 % locale, déterministe, respect strict du prompt système et refus d'hallucination hors corpus.
-|Front-end & Dataviz|	Streamlit, Plotly, scikit-learn	Gradio, Matplotlib	Prototypage unifié chat + graphiques interactifs (PCA sur 7 051 vecteurs, t-SNE sur 1 500 passages, surbrillance des sources retrouvées).
+|Parsing|	pdfplumber, trafilatura, python-docx, re|	PyPDF, BeautifulSoup|	Extraction fidèle page par page (suppression en-têtes répétés ≥ 50 %), isolation automatique du corps HTML et normalisation déterministe.|
+|Découpage|	Taille fixe 500 car. (overlap=100) sur fin de phrase|	200, 1000, par paragraphes|	Moyenne de 407 car. ; le découpage par paragraphes produisait des blocs jusqu'à 178 548 car. sur certains fichiers sans doubles sauts de ligne.|
+|Embeddings|	paraphrase-multilingual-MiniLM-L12-v2 (384D)|	all-MiniLM-L6-v2, bge-m3|	Modèle multilingue léger (10,33 Mo en float32), rapide sur CPU et adapté au français.|
+|Base vectorielle|	ChromaDB (persistant)|	FAISS, Qdrant, pgvector|	Embarquée sans serveur externe, stocke conjointement vecteurs, textes et métadonnées (source, format, page).|
+|LLM local|	mistral via Ollama (temperature=0)|	APIs cloud|	Exécution 100 % locale, déterministe, respect strict du prompt système et refus d'hallucination hors corpus.|
+|Front-end & Dataviz|	Streamlit, Plotly, scikit-learn|	Gradio, Matplotlib|	Prototypage unifié chat + graphiques interactifs (PCA sur 7 051 vecteurs, t-SNE sur 1 500 passages, surbrillance des sources retrouvées).|
 
 ## 4. Installation et lancement
 
