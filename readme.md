@@ -55,15 +55,21 @@ app.py (Streamlit + Plotly + scikit-learn)
 2. Installation des dépendances Python
 
 python -m venv .venv
+
 .venv\Scripts\Activate.ps1
+
 pip install -r requirements.txt
 
 3. Exécution du pipeline et des services
 
 # 1. Extraction, découpage et vectorisation
+
 python organiser_corpus.py
+
 python check_corpus.py
+
 python parse.py
+
 python chunk_embed.py
 
 # 2. Démarrer l'API FastAPI (terminal 1)
