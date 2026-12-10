@@ -60,8 +60,6 @@ python -m venv .venv
 
 pip install -r requirements.txt
 
-3. Exécution du pipeline et des services
-
 # 1. Extraction, découpage et vectorisation
 
 python organiser_corpus.py
@@ -79,7 +77,9 @@ uvicorn api:app --reload
 streamlit run app.py
 
 # 4. Exécuter les tests automatisés et le benchmark
+
 pytest -v
+
 python eval.py
 
 ## 5. Validation qualité et évaluation (pytest & eval.py)
