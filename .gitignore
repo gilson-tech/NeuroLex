@@ -7,6 +7,5 @@ data/chroma/
 data/chunks.json
 *.npy
 neurolex-rag.code-workspace
-organiser_corpus.py
 make_slides.py
 presentation_neurolex.pptx
