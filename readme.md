@@ -60,8 +60,7 @@ pip install -r requirements.txt
 
 3. Exécution du pipeline et des services
 
-# 1. Extraction, découpage et vectorisation (si data/chroma n'est pas encore généré)
-bash 
+# 1. Extraction, découpage et vectorisation
 python organiser_corpus.py
 python check_corpus.py
 python parse.py
