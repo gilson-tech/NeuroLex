@@ -46,22 +46,25 @@ app.py (Streamlit + Plotly + scikit-learn)
 
 1. Prérequis
 
-    Python 3.11+
+### 1. Prérequis
+* **Python 3.11+**
+* **[Ollama](https://ollama.com/)** installé avec le modèle local `mistral` :
 
-    Ollama installé avec le modèle local :
-
-    ollama pull mistral
-
+```bash
+ollama pull mistral
+```
 2. Installation des dépendances Python
+```bash
 
 python -m venv .venv
 
 .venv\Scripts\Activate.ps1
 
 pip install -r requirements.txt
-
+```
 # 1. Extraction, découpage et vectorisation
 Téléchargez les 20 documents sources depuis le [dossier Google Drive](https://drive.google.com/drive/folders/1BSLlqEJ8WBZmSyeULJfUzC72h7VpAp_U?usp=sharing) dans `data/raw/`, puis exécutez :
+```bash
 
 python organiser_corpus.py
 
@@ -70,19 +73,28 @@ python check_corpus.py
 python parse.py
 
 python chunk_embed.py
-
+```
 # 2. Démarrer l'API FastAPI (terminal 1)
+```bash
+
 uvicorn api:app --reload
+```
 
+Puis déclencher l'indexation dans ChromaDB (via http://127.0.0.1:8000/docs ou dans un autre terminal) :
+```bash
+Invoke-WebRequest -Method Post -Uri "[http://127.0.0.1:8000/index](http://127.0.0.1:8000/index)" -UseBasicParsing
+```
 # 3. Démarrer l'interface web Streamlit (terminal 2)
+```bash
+
 streamlit run app.py
-
+```
 # 4. Exécuter les tests automatisés et le benchmark
-
+```bash
 pytest -v
 
 python eval.py
-
+```
 ## 5. Validation qualité et évaluation (pytest & eval.py)
 
 Traçabilité du corpus (sources.csv) : les 20 documents sources, leurs URLs d'origine, leurs licences ouvertes et leurs formats sont consignés dans sources.csv et audités par check_corpus.py.
@@ -92,7 +104,7 @@ Benchmark sur questions.md (eval.py, K = 4, modèle mistral) :
 
 10/11 réponses validées automatiquement (91 %) sur la source attendue (et 11/11 factuellement exactes, Q2 étant validée via un document SDES redondant du corpus avec un score de 0,92).
 
-11/11 réponses avec citations explicites ([1]..[4]) et refus d'hallucination validé sur la question hors corpus (score = 0,00<60).
+11/11 réponses avec citations explicites ([1]..[4]) et refus d'hallucination validé sur la question hors corpus (score < 0,60).
 
 Latence moyenne : 6,8 s par question en exécution locale.
 
